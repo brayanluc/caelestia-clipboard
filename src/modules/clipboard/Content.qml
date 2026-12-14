@@ -72,7 +72,7 @@ Item {
         }
     }
 
-    StyledClippingRect {
+    ClipRect {
         id: previewCard
 
         anchors.top: parent.top

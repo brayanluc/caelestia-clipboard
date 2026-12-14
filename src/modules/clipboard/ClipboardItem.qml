@@ -46,7 +46,7 @@ Item {
             implicitHeight: parent.height * 0.8
             anchors.verticalCenter: parent.verticalCenter
 
-            StyledClippingRect {
+            ClipRect {
                 anchors.fill: parent
                 radius: Tokens.rounding.small
                 visible: root.modelData.isImage
