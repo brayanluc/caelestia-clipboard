@@ -221,7 +221,7 @@ Item {
             }
 
             StyledText {
-                text: search.text ? "No matching entries" : "Clipboard is empty"
+                text: search.text ? service.i18n.noMatches : service.i18n.empty
                 color: Colours.palette.m3outline
             }
         }
@@ -277,7 +277,7 @@ Item {
 
                 StyledText {
                     Layout.alignment: Qt.AlignVCenter
-                    text: "History limit"
+                    text: service.i18n.historyLimit
                     font: Tokens.font.body.small
                     color: Colours.palette.m3onSurfaceVariant
                 }
@@ -488,12 +488,12 @@ Item {
             bottomPadding: Math.round((Tokens.padding.medium + Tokens.padding.large) / 2)
             placeholderText: {
                 if (autoPasteHover.containsMouse)
-                    return `Auto-paste on select: ${service.autoPaste ? "Enabled" : "Disabled"}`;
+                    return `${service.i18n.autoPastePrefix}${service.autoPaste ? service.i18n.enabled : service.i18n.disabled}`;
                 if (limitHover.containsMouse)
-                    return `History limit: ${service.maxHistory > 0 ? service.maxHistory + " entries" : "Unlimited"}`;
+                    return `${service.i18n.historyLimitPrefix}${service.maxHistory > 0 ? service.maxHistory + service.i18n.entriesSuffix : service.i18n.unlimited}`;
                 if (wipeHover.containsMouse)
-                    return "Clear entire clipboard history";
-                return "Search clipboard...";
+                    return service.i18n.clearHistory;
+                return service.i18n.searchPlaceholder;
             }
 
             onAccepted: {

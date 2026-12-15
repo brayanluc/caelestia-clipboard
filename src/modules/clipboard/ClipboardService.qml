@@ -17,6 +17,42 @@ Scope {
     property int lastFiniteLimit: 100
     readonly property string cacheDir: `${Quickshell.env("HOME")}/.cache/caelestia-clipboard`
     readonly property string configPath: `${Quickshell.env("HOME")}/.config/caelestia/clipboard.json`
+    readonly property string localeCode: (Quickshell.env("LC_ALL") || Quickshell.env("LC_MESSAGES") || Quickshell.env("LANG") || Qt.locale().name || "en").toLowerCase()
+    readonly property bool isPt: localeCode.startsWith("pt")
+    readonly property var i18n: {
+        if (isPt) {
+            return {
+                imageLabel: "Imagem",
+                chars: "caracteres",
+                noMatches: "Nenhum item encontrado",
+                empty: "Área de transferência vazia",
+                historyLimit: "Limite do histórico",
+                autoPastePrefix: "Colar ao selecionar: ",
+                enabled: "Ativado",
+                disabled: "Desativado",
+                historyLimitPrefix: "Limite do histórico: ",
+                entriesSuffix: " itens",
+                unlimited: "Ilimitado",
+                clearHistory: "Limpar todo o histórico",
+                searchPlaceholder: "Pesquisar no histórico..."
+            };
+        }
+        return {
+            imageLabel: "Image",
+            chars: "chars",
+            noMatches: "No matching entries",
+            empty: "Clipboard is empty",
+            historyLimit: "History limit",
+            autoPastePrefix: "Auto-paste on select: ",
+            enabled: "Enabled",
+            disabled: "Disabled",
+            historyLimitPrefix: "History limit: ",
+            entriesSuffix: " entries",
+            unlimited: "Unlimited",
+            clearHistory: "Clear entire clipboard history",
+            searchPlaceholder: "Search clipboard..."
+        };
+    }
 
     function saveSettings(): void {
         const payload = JSON.stringify({
@@ -62,7 +98,7 @@ Scope {
         return entries.filter(e => {
             if (e.displayText.toLowerCase().includes(q))
                 return true;
-            if (e.isImage && (`image ${e.ext} ${e.dimensions} ${e.size}`).toLowerCase().includes(q))
+            if (e.isImage && (`image imagem ${e.ext} ${e.dimensions} ${e.size}`).toLowerCase().includes(q))
                 return true;
             return false;
         });
@@ -174,7 +210,7 @@ Scope {
                             size: size,
                             ext: ext,
                             dimensions: dimensions,
-                            displayText: `Image (${dimensions} • ${size})`,
+                            displayText: `${root.i18n.imageLabel} (${dimensions} • ${size})`,
                             thumbPath: `${root.cacheDir}/${id}.${ext}`,
                             isUrl: false,
                             isHexColor: false

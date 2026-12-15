@@ -105,7 +105,7 @@ Item {
 
                 anchors.top: titleText.bottom
                 width: parent.width
-                text: root.modelData.isImage ? `#${root.modelData.id} • ${root.modelData.ext.toUpperCase()} • ${root.modelData.size}` : `#${root.modelData.id} • ${root.modelData.displayText.length} chars`
+                text: root.modelData.isImage ? `#${root.modelData.id} • ${root.modelData.ext.toUpperCase()} • ${root.modelData.size}` : `#${root.modelData.id} • ${root.modelData.displayText.length} ${root.service.i18n.chars}`
                 font: Tokens.font.body.small
                 color: Colours.palette.m3outline
                 elide: Text.ElideRight
