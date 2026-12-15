@@ -14,13 +14,6 @@ Item {
 
     readonly property bool shouldBeActive: screenState.clipboard
 
-    readonly property real maxHeight: {
-        let max = screen.height - Config.border.thickness * 2 + Tokens.padding.extraLarge;
-        if (screenState.dashboard)
-            max -= panels.dashboard.nonAnimHeight;
-        return max;
-    }
-
     property real offsetScale: shouldBeActive ? 0 : 1
 
     onShouldBeActiveChanged: {
@@ -67,7 +60,6 @@ Item {
 
         sourceComponent: Content {
             screenState: root.screenState
-            maxHeight: root.maxHeight
         }
     }
 }

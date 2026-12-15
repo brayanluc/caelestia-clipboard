@@ -14,7 +14,6 @@ Item {
     id: root
 
     required property ScreenState screenState
-    required property real maxHeight
 
     readonly property int padding: Tokens.padding.large
     readonly property int rounding: Tokens.rounding.extraLarge
@@ -34,12 +33,6 @@ Item {
     implicitHeight: previewCard.implicitHeight + (showPreview ? padding : 0) + listArea.implicitHeight + (limitBar.implicitHeight > 0 ? limitBar.implicitHeight + Tokens.spacing.small : 0) + searchRow.height + padding * 3
 
     Keys.forwardTo: [search]
-    Keys.onEscapePressed: {
-        if (root.limitExpanded)
-            root.limitExpanded = false;
-        else
-            root.screenState.clipboard = false;
-    }
 
     ClipboardService {
         id: service
