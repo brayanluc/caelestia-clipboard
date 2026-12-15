@@ -62,100 +62,26 @@ def patch_file(rel_path, replacements):
     (cfg_dir / rel_path).write_text(text)
 
 patch_file("components/ScreenState.qml", [
-    ("    property bool sidebar
-", "    property bool sidebar
-    property bool clipboard
-"),
+    ("    property bool sidebar\n", "    property bool sidebar\n    property bool clipboard\n"),
 ])
 
 patch_file("modules/drawers/Panels.qml", [
-    ("import qs.modules.launcher as Launcher
-", "import qs.modules.clipboard as Clipboard
-import qs.modules.launcher as Launcher
-"),
-    ("    readonly property alias launcher: launcher
-", "    readonly property alias clipboard: clipboard
-    readonly property alias launcher: launcher
-"),
-    ("    Launcher.Wrapper {
-        id: launcher
-", "    Clipboard.Wrapper {
-        id: clipboard
-
-        screen: root.screen
-        screenState: root.screenState
-        panels: root
-
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-    }
-
-    Launcher.Wrapper {
-        id: launcher
-"),
+    ("import qs.modules.launcher as Launcher\n", "import qs.modules.clipboard as Clipboard\nimport qs.modules.launcher as Launcher\n"),
+    ("    readonly property alias launcher: launcher\n", "    readonly property alias clipboard: clipboard\n    readonly property alias launcher: launcher\n"),
+    ("    Launcher.Wrapper {\n        id: launcher\n", "    Clipboard.Wrapper {\n        id: clipboard\n\n        screen: root.screen\n        screenState: root.screenState\n        panels: root\n\n        anchors.horizontalCenter: parent.horizontalCenter\n        anchors.bottom: parent.bottom\n    }\n\n    Launcher.Wrapper {\n        id: launcher\n"),
 ])
 
 patch_file("modules/drawers/ContentWindow.qml", [
-    ("        screenState.launcher = false;
-", "        screenState.clipboard = false;
-        screenState.launcher = false;
-"),
+    ("        screenState.launcher = false;\n", "        screenState.clipboard = false;\n        screenState.launcher = false;\n"),
     ("WlrLayershell.keyboardFocus: screenState.launcher || screenState.session ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None", "WlrLayershell.keyboardFocus: screenState.launcher || screenState.session || screenState.clipboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None"),
     ("if ((s.launcher && conf.launcher.enabled) || (s.session && conf.session.enabled) || (s.sidebar && conf.sidebar.enabled))", "if ((s.launcher && conf.launcher.enabled) || s.clipboard || (s.session && conf.session.enabled) || (s.sidebar && conf.sidebar.enabled))"),
-    ("            root.screenState.launcher = false;
-", "            root.screenState.clipboard = false;
-            root.screenState.launcher = false;
-"),
-    ("        PanelBg {
-            id: launcherBg
-
-            panel: panels.launcher
-            deformAmount: 0.1
-        }
-", "        PanelBg {
-            id: clipboardBg
-
-            panel: panels.clipboard
-            deformAmount: 0.1
-        }
-
-        PanelBg {
-            id: launcherBg
-
-            panel: panels.launcher
-            deformAmount: 0.1
-        }
-"),
-    ("            launcher.transform: Matrix4x4 {
-                matrix: launcherBg.deformMatrix
-            }
-", "            clipboard.transform: Matrix4x4 {
-                matrix: clipboardBg.deformMatrix
-            }
-            launcher.transform: Matrix4x4 {
-                matrix: launcherBg.deformMatrix
-            }
-"),
+    ("            root.screenState.launcher = false;\n", "            root.screenState.clipboard = false;\n            root.screenState.launcher = false;\n"),
+    ("        PanelBg {\n            id: launcherBg\n\n            panel: panels.launcher\n            deformAmount: 0.1\n        }\n", "        PanelBg {\n            id: clipboardBg\n\n            panel: panels.clipboard\n            deformAmount: 0.1\n        }\n\n        PanelBg {\n            id: launcherBg\n\n            panel: panels.launcher\n            deformAmount: 0.1\n        }\n"),
+    ("            launcher.transform: Matrix4x4 {\n                matrix: launcherBg.deformMatrix\n            }\n", "            clipboard.transform: Matrix4x4 {\n                matrix: clipboardBg.deformMatrix\n            }\n            launcher.transform: Matrix4x4 {\n                matrix: launcherBg.deformMatrix\n            }\n"),
 ])
 
 patch_file("modules/drawers/Regions.qml", [
-    ("    R {
-        panel: root.panels.launcher
-        y: root.win.height - height
-        height: panel.height * (1 - root.panels.launcher.offsetScale) + root.borderThickness
-    }
-", "    R {
-        panel: root.panels.clipboard
-        y: root.win.height - height
-        height: panel.height * (1 - root.panels.clipboard.offsetScale) + root.borderThickness
-    }
-
-    R {
-        panel: root.panels.launcher
-        y: root.win.height - height
-        height: panel.height * (1 - root.panels.launcher.offsetScale) + root.borderThickness
-    }
-"),
+    ("    R {\n        panel: root.panels.launcher\n        y: root.win.height - height\n        height: panel.height * (1 - root.panels.launcher.offsetScale) + root.borderThickness\n    }\n", "    R {\n        panel: root.panels.clipboard\n        y: root.win.height - height\n        height: panel.height * (1 - root.panels.clipboard.offsetScale) + root.borderThickness\n    }\n\n    R {\n        panel: root.panels.launcher\n        y: root.win.height - height\n        height: panel.height * (1 - root.panels.launcher.offsetScale) + root.borderThickness\n    }\n"),
 ])
 PYEOF
 
@@ -192,19 +118,11 @@ super_v_in_use = any(
 if not super_v_in_use or mode == "--replace-bind":
     lines = [marker_start]
     if super_v_in_use:
-        lines.append("pcall(hl.unbind, "SUPER + V")")
-    lines.append("hl.bind("SUPER + V", hl.dsp.exec_cmd("caelestia shell drawers toggle clipboard"))")
+        lines.append("pcall(hl.unbind, \"SUPER + V\")")
+    lines.append("hl.bind(\"SUPER + V\", hl.dsp.exec_cmd(\"caelestia shell drawers toggle clipboard\"))")
     lines.append(marker_end)
-    sep = "" if content.endswith("
-
-") else ("
-" if content.endswith("
-") else "
-
-")
-    hypr_user.write_text(content + sep + "
-".join(lines) + "
-")
+    sep = "" if content.endswith("\n\n") else ("\n" if content.endswith("\n") else "\n\n")
+    hypr_user.write_text(content + sep + "\n".join(lines) + "\n")
     subprocess.run(["hyprctl", "reload"], stderr=subprocess.DEVNULL)
 else:
     stamp = state_dir / "bind-notified"
@@ -214,7 +132,7 @@ else:
             subprocess.run([
                 "notify-send",
                 "caelestia-clipboard installed",
-                "SUPER + V is already bound. Bind 'caelestia shell drawers toggle clipboard' or run: caelestia-clipboard-setup --replace-bind"
+                "SUPER + V is already bound. Bind \"caelestia shell drawers toggle clipboard\" or run: caelestia-clipboard-setup --replace-bind"
             ], stderr=subprocess.DEVNULL)
         except Exception:
             pass
